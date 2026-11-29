@@ -99,6 +99,14 @@
     .hotel p:not(.hotel__type) { flex: 1; }
     .hotel a { font-weight: 650; font-size: 0.9375rem; }
 
+    /* Why attend */
+    .why { list-style: none; counter-reset: w; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 72px); }
+    @media (max-width: 760px) { .why { grid-template-columns: 1fr; } }
+    .why li { counter-increment: w; position: relative; padding: 24px 0 24px 64px; border-top: 1px solid var(--line); }
+    .why li::before { content: "0" counter(w); position: absolute; left: 0; top: 22px; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; color: var(--sky); line-height: 1; }
+    .why h3 { font-size: 1.1875rem; font-weight: 700; margin-bottom: 6px; }
+    .why p { color: var(--slate); margin: 0; }
+
     /* Steps */
     .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
     .steps li { counter-increment: s; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
@@ -192,7 +200,33 @@
     </svg>
   </section>
 
-  <section class="section">
+  <section class="section" id="why">
+    <div class="wrap">
+      <p class="kicker">Why attend</p>
+      <h2>A room worth the trip</h2>
+      <p class="sub">Leaders of mission-driven organizations rarely get time with peers who carry the same weight. This gathering is built to give you that time and to send you home with something you can use.</p>
+      <ol class="why">
+        <li>
+          <h3>Learn from leaders who have done it</h3>
+          <p>Your peers share how they brought AI into their organizations, what worked, and what they would do differently. You hear it plainly, from people who answer to boards, donors, and the communities they serve.</p>
+        </li>
+        <li>
+          <h3>Speak candidly in a small room</h3>
+          <p>Attendance is by invitation and seats are limited. That keeps the conversation honest and specific, because everyone at the table is working on the same kinds of problems.</p>
+        </li>
+        <li>
+          <h3>Meet the AWS nonprofit team</h3>
+          <p>Leaders from the AWS nonprofit team join the conversation. You can meet the people who support organizations like yours and bring them your hardest questions.</p>
+        </li>
+        <li>
+          <h3>Help shape what comes next</h3>
+          <p>This is the first Mission Invitational. The leaders in this room set its direction and form the relationships that carry the work forward after San Diego.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--mist">
     <div class="wrap">
       <h2>Three days in San Diego</h2>
       <p class="sub">The schedule is built around conversation between peers, with plenty of time at the table together.</p>
@@ -203,9 +237,9 @@
           <p>A small conversation for leaders of faith-based organizations about AI, mission, and the people they serve. This session is hosted by Mission Forge AI.</p>
         </li>
         <li class="day">
-          <p class="day__date">Tuesday, February 23, evening</p>
-          <h3>Welcome dinner</h3>
-          <p>An unhurried evening to meet the other leaders in the room before the work begins.</p>
+          <p class="day__date">Tuesday, February 23</p>
+          <h3>Arrive in San Diego</h3>
+          <p>Settle in, take a walk along the coast, and enjoy a quiet evening before the gathering.</p>
         </li>
         <li class="day day--main">
           <p class="day__date">Wednesday, February 24</p>
@@ -213,11 +247,42 @@
           <p>Leaders share their own AI journeys, we shape a peer community for nonprofit leaders, and organizations like yours show what they have built.</p>
         </li>
         <li class="day">
+          <p class="day__date">Wednesday, February 24, evening</p>
+          <h3>Cocktails and dinner</h3>
+          <p>An unhurried evening with the other leaders in the room, over cocktails and dinner by the coast.</p>
+        </li>
+        <li class="day">
           <p class="day__date">Thursday, February 25, morning</p>
           <h3>One-on-one conversations</h3>
           <p>Optional time with the hosts and partners to talk through your own priorities before you travel home.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">This gathering is reserved for invited leaders of nonprofit and mission-driven organizations. Seats are limited.</p>
+      <ol class="steps">
+        <li><h3>Request a seat</h3><p>Use the short form at the end of this page. A request is not a registration.</p></li>
+        <li><h3>We review each request</h3><p>The room is kept small so the conversation stays candid.</p></li>
+        <li><h3>Confirmed guests are invited</h3><p>Once your seat is confirmed, you receive a formal invitation with the venue, the full schedule, and travel details.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <h2>Where to stay</h2>
+      <p class="sub">These hotels in the La Jolla area are close to one another and a short drive from the coast. Confirmed guests receive venue details to help them choose.</p>
+      <div class="hotels">
+        <article class="hotel hotel--lead"><p class="hotel__type">Resort</p><h3>Estancia La Jolla Hotel &amp; Spa</h3><p>A rancho-style retreat with gardens, courtyards, and a spa, next to Torrey Pines.</p><a href="https://www.google.com/maps/search/?api=1&query=Estancia+La+Jolla+Hotel+%26+Spa" target="_blank" rel="noopener">View on map</a></article>
+        <article class="hotel hotel--lead"><p class="hotel__type">Premium</p><h3>The Lodge at Torrey Pines</h3><p>A Craftsman-style lodge overlooking the Torrey Pines Golf Course and the ocean beyond.</p><a href="https://www.google.com/maps/search/?api=1&query=The+Lodge+at+Torrey+Pines" target="_blank" rel="noopener">View on map</a></article>
+        <article class="hotel "><p class="hotel__type">Full service</p><h3>San Diego Marriott La Jolla</h3><p>A full-service hotel across from the shops and restaurants at UTC.</p><a href="https://www.google.com/maps/search/?api=1&query=San+Diego+Marriott+La+Jolla" target="_blank" rel="noopener">View on map</a></article>
+        <article class="hotel "><p class="hotel__type">Full service</p><h3>Hyatt Regency La Jolla at Aventine</h3><p>A full-service hotel with several restaurants on the property.</p><a href="https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+La+Jolla+at+Aventine" target="_blank" rel="noopener">View on map</a></article>
+        <article class="hotel "><p class="hotel__type">All suites</p><h3>Embassy Suites by Hilton San Diego La Jolla</h3><p>Every room is a suite, and breakfast is included.</p><a href="https://www.google.com/maps/search/?api=1&query=Embassy+Suites+by+Hilton+San+Diego+La+Jolla" target="_blank" rel="noopener">View on map</a></article>
+      </div>
     </div>
   </section>
 
@@ -250,32 +315,6 @@
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2>Where to stay</h2>
-      <p class="sub">These hotels in the La Jolla area are close to one another and a short drive from the coast. Confirmed guests receive venue details to help them choose.</p>
-      <div class="hotels">
-        <article class="hotel hotel--lead"><p class="hotel__type">Resort</p><h3>Estancia La Jolla Hotel &amp; Spa</h3><p>A rancho-style retreat with gardens, courtyards, and a spa, next to Torrey Pines.</p><a href="https://www.google.com/maps/search/?api=1&query=Estancia+La+Jolla+Hotel+%26+Spa" target="_blank" rel="noopener">View on map</a></article>
-        <article class="hotel hotel--lead"><p class="hotel__type">Premium</p><h3>The Lodge at Torrey Pines</h3><p>A Craftsman-style lodge overlooking the Torrey Pines Golf Course and the ocean beyond.</p><a href="https://www.google.com/maps/search/?api=1&query=The+Lodge+at+Torrey+Pines" target="_blank" rel="noopener">View on map</a></article>
-        <article class="hotel "><p class="hotel__type">Full service</p><h3>San Diego Marriott La Jolla</h3><p>A full-service hotel across from the shops and restaurants at UTC.</p><a href="https://www.google.com/maps/search/?api=1&query=San+Diego+Marriott+La+Jolla" target="_blank" rel="noopener">View on map</a></article>
-        <article class="hotel "><p class="hotel__type">Full service</p><h3>Hyatt Regency La Jolla at Aventine</h3><p>A full-service hotel with several restaurants on the property.</p><a href="https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+La+Jolla+at+Aventine" target="_blank" rel="noopener">View on map</a></article>
-        <article class="hotel "><p class="hotel__type">All suites</p><h3>Embassy Suites by Hilton San Diego La Jolla</h3><p>Every room is a suite, and breakfast is included.</p><a href="https://www.google.com/maps/search/?api=1&query=Embassy+Suites+by+Hilton+San+Diego+La+Jolla" target="_blank" rel="noopener">View on map</a></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--mist">
-    <div class="wrap">
-      <h2>How it works</h2>
-      <p class="sub">This gathering is reserved for invited leaders of nonprofit and mission-driven organizations. Seats are limited.</p>
-      <ol class="steps">
-        <li><h3>Request a seat</h3><p>Use the short form below. A request is not a registration.</p></li>
-        <li><h3>We review each request</h3><p>The room is kept small so the conversation stays candid.</p></li>
-        <li><h3>Confirmed guests are invited</h3><p>Once your seat is confirmed, you receive a formal invitation with the venue, the full schedule, and travel details.</p></li>
-      </ol>
     </div>
   </section>
 
