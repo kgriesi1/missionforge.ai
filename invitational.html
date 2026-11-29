@@ -135,8 +135,6 @@
     .thanks { display: none; background: var(--mist); border: 1px solid var(--line); border-left: 5px solid var(--cobalt); border-radius: 10px; padding: 32px; }
     .thanks h2 { margin-bottom: 10px; }
     .thanks p:last-child { margin-bottom: 0; }
-    .faith-only { display: none; }
-    body.is-faith .faith-only { display: block; }
 
     footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 0.875rem; color: var(--slate); }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
@@ -231,15 +229,10 @@
       <h2>Three days in San Diego</h2>
       <p class="sub">The schedule is built around conversation between peers, with plenty of time at the table together.</p>
       <ol class="days">
-        <li class="day faith-only">
-          <p class="day__date">Tuesday, February 23, afternoon</p>
-          <h3>Faith community session</h3>
-          <p>A small conversation for leaders of faith-based organizations about AI, mission, and the people they serve. This session is hosted by Mission Forge AI.</p>
-        </li>
         <li class="day">
-          <p class="day__date">Tuesday, February 23</p>
-          <h3>Arrive in San Diego</h3>
-          <p>Settle in, take a walk along the coast, and enjoy a quiet evening before the gathering.</p>
+          <p class="day__date">Tuesday, February 23, evening</p>
+          <h3>Welcome dinner</h3>
+          <p>An unhurried evening to meet the other leaders in the room before the work begins.</p>
         </li>
         <li class="day day--main">
           <p class="day__date">Wednesday, February 24</p>
@@ -249,7 +242,7 @@
         <li class="day">
           <p class="day__date">Wednesday, February 24, evening</p>
           <h3>Cocktails and dinner</h3>
-          <p>An unhurried evening with the other leaders in the room, over cocktails and dinner by the coast.</p>
+          <p>Close the day together over cocktails and dinner by the coast.</p>
         </li>
         <li class="day">
           <p class="day__date">Thursday, February 25, morning</p>
@@ -347,11 +340,6 @@
             <label class="choice"><input type="radio" name="attending" value="Cannot attend, keep me in mind" /> I cannot make these dates, but keep me in mind for the next one.</label>
           </fieldset>
 
-          <fieldset class="faith-only">
-            <legend>Faith community session</legend>
-            <label class="choice"><input type="checkbox" name="faith_session" value="Yes" /> I would also like to join the faith community session on Tuesday afternoon.</label>
-          </fieldset>
-
           <div><label for="invited_by">Who invited you?</label><input type="text" id="invited_by" name="invited_by" placeholder="Their name" required /></div>
 
           <div><label for="priority">What is your top AI priority for 2027? <span class="opt">(optional)</span></label><textarea id="priority" name="priority"></textarea></div>
@@ -400,7 +388,6 @@
     var track = clean(params.get("track"));
     document.getElementById("f_src").value = clean(params.get("src"));
     document.getElementById("f_track").value = track;
-    if (track === "faith") { document.body.classList.add("is-faith"); }
 
     var form = document.getElementById("summitForm");
     var btn = document.getElementById("submitBtn");
